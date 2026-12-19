@@ -36,6 +36,7 @@
 
   header { text-align: center; margin-bottom: 36px; }
   .avatar {
+    position: relative; overflow: hidden;
     width: 96px; height: 96px; border-radius: 50%;
     margin: 0 auto 16px;
     background: var(--group);
@@ -43,6 +44,11 @@
     display: grid; place-items: center;
     font-size: 40px; font-weight: 600;
   }
+  .avatar img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .avatar.has-img span { display: none; }
   h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
   .sub { margin-top: 6px; font-size: 15px; color: var(--text-2); }
 
@@ -119,7 +125,11 @@
   <!-- ===== หน้าแรก ===== -->
   <section id="home">
     <header>
-      <div class="avatar" aria-hidden="true">P</div>
+      <!-- รูปโปรไฟล์: ใส่ไฟล์ images/profile.png (ถ้าไม่มีไฟล์ จะแสดงตัวอักษร P แทน) -->
+      <div class="avatar">
+        <span aria-hidden="true">P</span>
+        <img src="images/profile.png" alt="รูปโปรไฟล์" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">
+      </div>
       <h1>gleamthis025254</h1>
       <p class="sub">เลือกหมวดหมู่ที่คุณต้องการ</p>
     </header>
